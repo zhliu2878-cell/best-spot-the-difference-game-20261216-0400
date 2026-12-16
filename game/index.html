@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Alley — Spot the Seven</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky-glow" aria-hidden="true"></div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Alley</h1>
+        <p>Spot the Seven &middot; a two-picture treasure hunt</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="stat"><label>Remaining</label><strong id="remaining">7</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">0:00</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×0</strong></div>
+      <div class="stat"><label>Misses</label><strong id="misses">0</strong></div>
+    </div>
+  </header>
+
+  <nav class="levels" id="levels" aria-label="Choose a scene"></nav>
+
+  <section class="stage" id="stage">
+    <figure class="panel">
+      <figcaption><span class="tag tag-a">Original</span><span class="panel-note">click either picture</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="left" width="560" height="420" tabindex="0" aria-label="Original picture. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+        <div class="fx" id="fx-left" aria-hidden="true"></div>
+      </div>
+    </figure>
+    <div class="divider" aria-hidden="true"><span id="found-count">0 / 7</span></div>
+    <figure class="panel">
+      <figcaption><span class="tag tag-b">Changed</span><span class="panel-note">seven things are different</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="right" width="560" height="420" tabindex="0" aria-label="Changed picture. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+        <div class="fx" id="fx-right" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="card">
+        <div class="card-lantern" aria-hidden="true"></div>
+        <h2 id="overlay-title">Scene complete</h2>
+        <div class="stars" id="stars" aria-label="Stars earned">★★★</div>
+        <p id="overlay-text"></p>
+        <div class="card-actions">
+          <button id="overlay-next" class="btn btn-primary" type="button">Next scene</button>
+          <button id="overlay-replay" class="btn" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+    <div class="paused-veil" id="paused" hidden><span>Paused — press P to keep looking</span></div>
+  </section>
+
+  <section class="toolbar">
+    <div class="progress" aria-label="Differences found">
+      <span class="progress-label">Found</span>
+      <div class="pips" id="pips"></div>
+      <span class="progress-label" id="progress-text">0 of 7 — 7 still hiding</span>
+    </div>
+    <div class="actions">
+      <button id="hint" class="btn btn-hint" type="button">Hint <kbd>H</kbd> <span id="hints-left">3 left</span></button>
+      <button id="pause" class="btn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restart" class="btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound" class="btn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p id="message" class="message">Two pictures, seven quiet changes. Click a spot on either side — a ring marks every difference you find.</p>
+    <p class="keys">Mouse: click &middot; Keyboard: arrows move the crosshair, <kbd>Enter</kbd> marks, <kbd>Tab</kbd> switches picture &middot; A miss costs 25 points and adds 3 seconds. A hint costs 50.</p>
+  </footer>
+</main>
+<script src="src/scenes.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
